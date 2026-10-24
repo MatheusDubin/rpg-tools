@@ -6,9 +6,9 @@ window.CHAR = {
   id:'vaelun',
   name:'Vaelun',
   subtitle:'Changeling · Bruxo (Lâmina Maldita) · Nível {level} · Charlatão',
-  level:3, speed:'9m', hitDie:8,
+  level:3, speed:'9m', hitDie:8, hpMax:24,
   scores:{str:9,dex:12,con:14,int:14,wis:14,cha:17},
-  scoresNote:'Changeling: +2 Carisma, +1 Sabedoria (já aplicados).',
+  scoresNote:'Atributos rolados. Changeling: +2 Carisma, +1 Sabedoria (já aplicados).',
   saves:['wis','cha'],
   savesNote:'Bruxo é proficiente em Sabedoria e Carisma. Rola-se 1d20 + modificador contra a CD do efeito.',
   skills:{'Arcanismo':'prof','Enganação':'prof','Intuição':'prof','Investigação':'prof','Persuasão':'prof','Prestidigitação':'prof'},
@@ -24,7 +24,7 @@ window.CHAR = {
   coins:{gp:'15'},
   items:'Brunea (50 po), escudo (10 po), rapieira (25 po) — comprados com o ouro inicial (4d4 × 10 po); kit de disfarce, ferramentas de falsário, componentes arcanos, mochila, corda (15m), roupas comuns.',
   personality:'Ideal: Tudo é parte de um plano — até a coincidência é dado.\nVínculo: A Regra — raramente dá sua palavra, mas sempre a cumpre.\nFraqueza: Paranoia — vê intenção onde talvez só exista acaso.',
-  hpNote:'Dano consome PV temporários primeiro. Bruxo: d8 por nível (1º nível = 8 + Con; depois 1d8 + Con ou 5 + Con por nível). PV temporários não se somam — fica o maior.',
+  hpNote:'Dano consome PV temporários primeiro. Bruxo: d8 por nível (1º nível = 8 + Con; depois 1d8 + Con ou 5 + Con por nível). Pela média, nível 3 com Con +2 = 24. PV temporários não se somam — fica o maior.',
   acNoteExtra:'Escudo (magia): CA {acShield}',
   shortRestMsg:'Descanso curto: espaços e Maldição recuperados.',
 
@@ -80,7 +80,7 @@ window.CHAR = {
       <p><b>Visão do Diabo.</b> Escuridão mágica não atrapalha a visão no escuro dele.</p>
       <p><b>Resistência à Magia.</b> Vantagem em testes de resistência contra magias e outros efeitos mágicos.</p>
       <p><b>Ferrão (Mordida na forma de fera).</b> Ataque corpo a corpo com arma: +5 para acertar, alcance 1,5 m, um alvo. Dano: 5 (1d4+3) perfurante, e o alvo faz teste de resistência de Constituição CD 11, sofrendo 10 (3d6) de dano de veneno se falhar ou metade se passar.</p>
-      <p><b>Invisibilidade.</b> Fica invisível magicamente até atacar ou até sua concentração acabar (como se concentrasse numa magia). Equipamento que carrega fica invisível junto.</p>
+      <p><b>Invisibilidade (1 ação).</b> Fica invisível magicamente até atacar ou até sua concentração acabar (como se concentrasse numa magia). Equipamento que carrega fica invisível junto.</p>
       <div class="mine"><b>Como familiar:</b> age no seu turno, mas de forma independente e obedecendo suas ordens. Não pode usar a ação de Ataque por conta própria — só ataca quando você cede um dos seus ataques (Pacto da Corrente), usando a reação dele. Telepatia com você a até 30 m (sem limite de distância com Voz do Mestre da Corrente). Se cair a 0 PV, desaparece; conjure Achar Familiar de novo (ritual, 1 hora, 10 po). Pode ser dispensado para um semiplano com uma ação e chamado de volta com outra.</div>`
   },
 

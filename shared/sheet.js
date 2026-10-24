@@ -71,6 +71,7 @@ function merge(base, extra){
       out[k] = e;
     }
   }
+  if(out.hp && !out.hp.max && base.hp && base.hp.max) out.hp.max = base.hp.max;   // máximo vazio salvo → usa o padrão da ficha
   return out;
 }
 function migrate(p){

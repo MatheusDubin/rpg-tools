@@ -97,6 +97,7 @@ export function merge(base: SheetState, extra: any): SheetState {
       out[k] = e;
     }
   }
+  if (out.hp && !out.hp.max && base.hp.max) out.hp.max = base.hp.max;   // máximo vazio salvo → usa o padrão da ficha
   return out;
 }
 export function migrate(C: any, p: any) {
