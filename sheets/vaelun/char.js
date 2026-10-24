@@ -21,8 +21,8 @@ window.CHAR = {
   ],
   proficienciesNote:'Armadura média limita o bônus de Destreza a +2; brunea e meia armadura dão desvantagem em Furtividade. Sem proficiência na armadura vestida, não se conjura magias. <b>Acordo com o mestre:</b> a rapieira é o foco arcano de Vaelun e as magias são conjuradas através dela, com o escudo na outra mão — sem precisar de mão livre.',
   armorDefault:'scale', shieldDefault:true,
-  coins:{gp:'15'},
-  items:'Brunea (50 po), escudo (10 po), rapieira (25 po) — comprados com o ouro inicial (4d4 × 10 po); kit de disfarce, ferramentas de falsário, componentes arcanos, mochila, corda (15m), roupas comuns.',
+  coins:{gp:'30'},
+  items:'Ouro inicial de Bruxo (4d4 × 10 po, 100 po): brunea (50 po), escudo (10 po), rapieira (25 po) — sobraram 15 po.\nAntecedente Charlatão: roupas finas, kit de disfarce, ferramentas de falsário, ferramentas do golpe (à escolha: garrafas de líquido colorido, dados viciados, baralho marcado ou anel de sinete de um duque imaginário) e bolsa com 15 po.\nOutros: componentes arcanos, mochila, corda (15 m), roupas comuns.',
   personality:'Ideal: Tudo é parte de um plano — até a coincidência é dado.\nVínculo: A Regra — raramente dá sua palavra, mas sempre a cumpre.\nFraqueza: Paranoia — vê intenção onde talvez só exista acaso.',
   hpNote:'Dano consome PV temporários primeiro. Bruxo: d8 por nível (1º nível = 8 + Con; depois 1d8 + Con ou 5 + Con por nível). Pela média, nível 3 com Con +2 = 24. PV temporários não se somam — fica o maior.',
   acNoteExtra:'Escudo (magia): CA {acShield}',
@@ -31,7 +31,7 @@ window.CHAR = {
   spellcasting:{
     title:'Conjuração — Pacto', ability:'cha', slots:[0,2], slotRecharge:'short',
     slotNote:'todos de {slotLvl}º nível · recupera em descanso curto',
-    note:'Truques conhecidos: 2 · Magias conhecidas: 4 (pode trocar 1 ao subir de nível). Toda magia com espaço é conjurada no {slotLvl}º nível. Foco arcano: a rapieira (acordo com o mestre) — substitui componentes materiais sem custo e permite conjurar com o escudo na outra mão.'
+    note:'Truques conhecidos: 2 · Magias conhecidas: 4 — 3 escolhidas (Escudo, Passo das Brumas, Detectar Pensamentos) e <b>1 vaga livre</b> (pode trocar 1 ao subir de nível). Toda magia com espaço é conjurada no {slotLvl}º nível. Foco arcano: a rapieira (acordo com o mestre) — substitui componentes materiais sem custo e permite conjurar com o escudo na outra mão.'
   },
   resources:[
     {id:'curse', name:'Maldição da Lâmina Maldita', sub:'ação bônus · 1 uso · descanso curto', total:1, recharge:'short'},
@@ -39,7 +39,6 @@ window.CHAR = {
   extraVars: c => ({
     beams: 1 + (c.level>=5) + (c.level>=11) + (c.level>=17),
     slotLvl: Math.min(5, Math.ceil(c.level/2)),
-    cmdTargets: Math.min(5, Math.ceil(c.level/2)),
     curseHeal: Math.max(1, c.level + c.cha),
   }),
 
@@ -88,7 +87,7 @@ window.CHAR = {
     { title:'Ação', sub:'Uma por turno', body:`<ul>
       <li><b>Atacar</b> — rapieira ({atk_rap}, {dmg_rap}) ou ceder o ataque ao Diabrete.</li>
       <li><b>Rajada Mística</b> — {atk_eb}, {dmg_eb} força, 36 m.</li>
-      <li><b>Conjurar</b> — Comando, Detectar Pensamentos (gastam espaço) ou Ilusão Menor (truque).</li>
+      <li><b>Conjurar</b> — Detectar Pensamentos (gasta espaço) ou Ilusão Menor (truque).</li>
       <li><b>Metamorfo</b> — mudar de aparência e voz.</li>
       <li><b>Ver pelo familiar</b> — usar os sentidos do Diabrete até o início do próximo turno.</li>
       <li><b>Gerais</b> — Disparada (dobra o movimento), Desengajar (sem ataques de oportunidade), Esquivar (ataques contra você com desvantagem; TR de Des com vantagem), Ajudar, Esconder (Furtividade {sk_furtividade}), Procurar, Usar um objeto.</li></ul>` },
@@ -117,7 +116,7 @@ window.CHAR = {
     {id:'l1', title:'1º nível'},
     {id:'l2', title:'2º nível'},
     {id:'r', title:'Ritual (Pacto da Corrente)'},
-    {id:'p', title:'Pendente de confirmação', note:'Bruxo de {level}º nível conhece 4 magias — para pegar Bruxaria seria preciso trocar uma das atuais. Mantida aqui para decidir com o mestre.'},
+    {id:'p', title:'Pendente de confirmação', note:'Bruxo de {level}º nível conhece 4 magias e Vaelun só escolheu 3 — Bruxaria pode ocupar a vaga livre sem trocar nada. Decidir com o mestre.'},
   ],
   spells:[
     { list:'c', name:'Rajada Mística', sub:'Truque · Evocação', time:'1 ação', range:'36 m', comp:'V, S', dur:'Instantânea',
@@ -134,14 +133,6 @@ window.CHAR = {
         'Se uma criatura usar sua ação para examinar o som ou a imagem, ela descobre que é uma ilusão com um teste de Inteligência (Investigação) bem-sucedido contra a sua CD de magia. Se perceber a ilusão como tal, ela se torna tênue para a criatura.'
       ],
       mine:'<b>Vaelun:</b> CD para descobrir <b>{dc}</b>. Só componente somático — funciona mesmo amordaçado. Usos de charlatão: imitar a voz de um alias, criar um "baú" para se esconder atrás, um som para o Diabrete se aproveitar, pegadas falsas.' },
-    { list:'l1', name:'Comando', sub:'1º nível · Encantamento', tag:'warn:Confirmar', time:'1 ação', range:'18 m', comp:'V', dur:'Instantânea',
-      desc:[
-        'Você profere uma palavra de comando para uma criatura que possa ver dentro do alcance. O alvo deve ser bem-sucedido num teste de resistência de Sabedoria ou seguir o comando no seu próximo turno. A magia não tem efeito se o alvo for um morto-vivo, se ele não entender seu idioma ou se o seu comando for diretamente prejudicial a ele.',
-        'Alguns comandos típicos e seus efeitos: <b>Aproxime-se</b> — o alvo se move na sua direção pela rota mais curta e direta, terminando o turno se chegar a 1,5 m de você. <b>Largue</b> — o alvo solta o que estiver segurando e termina o turno. <b>Fuja</b> — o alvo gasta o turno se afastando de você pelo meio mais rápido disponível. <b>Deite-se</b> — o alvo cai no chão e termina o turno. <b>Pare</b> — o alvo não se move nem faz nenhuma ação.',
-        'Você pode dar um comando diferente desses; nesse caso, o mestre determina como o alvo se comporta. Se o alvo não puder seguir seu comando, a magia termina.',
-        'Em níveis superiores: ao conjurar com um espaço de 2º nível ou superior, você pode afetar uma criatura adicional para cada nível de espaço acima do 1º. As criaturas devem estar a até 9 m umas das outras quando você as escolhe.'
-      ],
-      mine:'<b>Vaelun:</b> TR de Sabedoria CD <b>{dc}</b>. Seus espaços são todos de {slotLvl}º nível, então Comando afeta <b>{cmdTargets}</b> criaturas. Só componente verbal: funciona com as mãos ocupadas. <b>Atenção:</b> Comando não está na lista do Bruxo nem na lista expandida da Lâmina Maldita (PHB/Xanathar) — confirmar com o mestre.' },
     { list:'l1', name:'Escudo', sub:'1º nível · Abjuração', tag:'ok:Lâmina Maldita', time:'1 reação, quando você é atingido por um ataque ou é alvo de Mísseis Mágicos', range:'Pessoal', comp:'V, S', dur:'1 rodada',
       desc:['Uma barreira invisível de força mágica aparece e protege você. Até o início do seu próximo turno, você recebe +5 de bônus na CA, inclusive contra o ataque que desencadeou a magia, e não sofre dano de Mísseis Mágicos.'],
       mine:'<b>Vaelun:</b> CA {ac} → <b>{acShield}</b> até o seu próximo turno, valendo contra o ataque que já acertou (pode transformar um acerto em erro). Gasta 1 espaço e a sua reação da rodada. Vem da lista expandida da Lâmina Maldita.' },
@@ -192,7 +183,7 @@ window.CHAR = {
         'Sua pesquisa arcana e a magia concedida pelo seu patrono lhe deram acesso a magias. Você conhece 2 truques da lista do Bruxo (mais 1 no 4º e 10º nível) e magias de nível igual ou inferior ao dos seus espaços.',
         'Espaços de magia: a tabela do Bruxo mostra quantos espaços você tem e o nível deles. Você recupera todos os espaços gastos ao terminar um descanso curto ou longo. Toda magia que exija espaço é conjurada no nível dos seus espaços.',
         'Magias conhecidas: ao subir de nível, você pode trocar uma das magias conhecidas por outra da lista do Bruxo. Carisma é seu atributo de conjuração. Você pode usar um foco arcano como foco de conjuração.'
-      ], mine:'<b>Vaelun:</b> 2 espaços de {slotLvl}º nível · CD <b>{dc}</b> · ataque <b>{spellAtk}</b> · 2 truques · 4 magias conhecidas. Como só tem 2 espaços, use Rajada Mística para o dia a dia e guarde os espaços para Escudo e Passo das Brumas.' },
+      ], mine:'<b>Vaelun:</b> 2 espaços de {slotLvl}º nível · CD <b>{dc}</b> · ataque <b>{spellAtk}</b> · 2 truques · 4 magias conhecidas (3 escolhidas, 1 vaga livre). Como só tem 2 espaços, use Rajada Mística para o dia a dia e guarde os espaços para Escudo e Passo das Brumas.' },
       { name:'Patrono Sobrenatural: Lâmina Maldita', use:'passive', sub:'Nível 1', desc:['Você fez um pacto com uma entidade misteriosa do Shadowfell — a força que se manifesta em armas sencientes como a Espada Negra. Sua lista de magias é expandida: 1º Escudo, Golpe Colérico; 2º Borrão, Golpe Marcante; 3º Piscar, Arma Elemental; 4º Assassino Fantasmagórico, Golpe Atordoante; 5º Golpe Banidor, Cone de Frio.'],
         mine:"<b>Vaelun:</b> Escudo vem desta lista. Fonte: Xanathar's Guide to Everything." },
       { name:'Maldição da Lâmina Maldita', use:'bonus', sub:'Nível 1 · ação bônus · 1 uso por descanso curto', desc:[
