@@ -4,12 +4,12 @@
    com id "rap"), {ac}, {acShield} e as de extraVars abaixo. */
 // @ts-nocheck
 const CHAR: any = {
-  id:'vaelun',
+  id:'vaelun', rev:2,
   name:'Vaelun',
   subtitle:'Changeling · Bruxo (Lâmina Maldita) · Nível {level} · Charlatão',
-  level:3, speed:'9m', hitDie:8, hpMax:24,
-  scores:{str:9,dex:12,con:14,int:14,wis:14,cha:17},
-  scoresNote:'Atributos rolados. Changeling: +2 Carisma, +1 Sabedoria (já aplicados).',
+  level:4, speed:'9m', hitDie:8, hpMax:31,
+  scores:{str:9,dex:12,con:14,int:14,wis:14,cha:19},
+  scoresNote:'Atributos rolados. Changeling: +2 Carisma, +1 Sabedoria. Nível 4: +2 Carisma (17 → 19). Tudo já aplicado.',
   saves:['wis','cha'],
   savesNote:'Bruxo é proficiente em Sabedoria e Carisma. Rola-se 1d20 + modificador contra a CD do efeito.',
   skills:{'Arcanismo':'prof','Enganação':'prof','Intuição':'prof','Investigação':'prof','Persuasão':'prof','Prestidigitação':'prof'},
@@ -25,27 +25,31 @@ const CHAR: any = {
   coins:{gp:'30'},
   items:'Ouro inicial de Bruxo (4d4 × 10 po, 100 po): brunea (50 po), escudo (10 po), rapieira (25 po) — sobraram 15 po.\nAntecedente Charlatão: roupas finas, kit de disfarce, ferramentas de falsário, ferramentas do golpe (à escolha: garrafas de líquido colorido, dados viciados, baralho marcado ou anel de sinete de um duque imaginário) e bolsa com 15 po.\nOutros: componentes arcanos, mochila, corda (15 m), roupas comuns.',
   personality:'Ideal: Tudo é parte de um plano — até a coincidência é dado.\nVínculo: A Regra — raramente dá sua palavra, mas sempre a cumpre.\nFraqueza: Paranoia — vê intenção onde talvez só exista acaso.',
-  hpNote:'Dano consome PV temporários primeiro. Bruxo: d8 por nível (1º nível = 8 + Con; depois 1d8 + Con ou 5 + Con por nível). Pela média, nível 3 com Con +2 = 24. PV temporários não se somam — fica o maior.',
+  hpNote:'Dano consome PV temporários primeiro. Bruxo: d8 por nível (1º nível = 8 + Con; depois 1d8 + Con ou 5 + Con por nível). Pela média, nível 4 com Con +2 = 31. PV temporários não se somam — fica o maior.',
   acNoteExtra:'Escudo (magia): CA {acShield}',
   shortRestMsg:'Descanso curto: espaços e Maldição recuperados.',
 
   spellcasting:{
     title:'Conjuração — Pacto', ability:'cha', slots:[0,2], slotRecharge:'short',
     slotNote:'todos de {slotLvl}º nível · recupera em descanso curto',
-    note:'Truques conhecidos: 2 · Magias conhecidas: 4 — 3 escolhidas (Escudo, Passo das Brumas, Detectar Pensamentos) e <b>1 vaga livre</b> (pode trocar 1 ao subir de nível). Toda magia com espaço é conjurada no {slotLvl}º nível. Foco arcano: a rapieira (acordo com o mestre) — substitui componentes materiais sem custo e permite conjurar com o escudo na outra mão.'
+    note:'Truques conhecidos: 3 · Magias conhecidas: 5 (pode trocar 1 ao subir de nível). Toda magia com espaço é conjurada no {slotLvl}º nível. Foco arcano: a rapieira (acordo com o mestre) — substitui componentes materiais sem custo e permite conjurar com o escudo na outra mão.'
   },
   resources:[
     {id:'curse', name:'Maldição da Lâmina Maldita', sub:'ação bônus · 1 uso · descanso curto', total:1, recharge:'short'},
   ],
   extraVars: c => ({
     beams: 1 + (c.level>=5) + (c.level>=11) + (c.level>=17),
+    bbHit: c.level>=17 ? ' + 3d8 trovão' : c.level>=11 ? ' + 2d8 trovão' : c.level>=5 ? ' + 1d8 trovão' : '',
+    bbMove: c.level>=17 ? '4d8' : c.level>=11 ? '3d8' : c.level>=5 ? '2d8' : '1d8',
     slotLvl: Math.min(5, Math.ceil(c.level/2)),
     curseHeal: Math.max(1, c.level + c.cha),
+    agathys: 5 * Math.min(5, Math.ceil(c.level/2)),
   }),
 
   attacks:[
     {id:'rap', name:'Rapieira', ability:'cha', dice:'1d8', type:'perfurante', range:'1,5 m'},
     {id:'eb',  name:'Rajada Mística', ability:'cha', dice:'1d10', type:'força', range:'36 m'},
+    {id:'bb',  name:'Lâmina Trovejante', ability:'cha', dice:'1d8', type:'perfurante{bbHit} · se o alvo se mover: {bbMove} trovão', range:'1,5 m'},
   ],
   attackNote:'Contra alvo com a Maldição da Lâmina Maldita: <b>+{prof}</b> no dano e crítico com <b>19–20</b>.',
   attackCards:[
@@ -87,22 +91,23 @@ const CHAR: any = {
   turnCards:[
     { title:'Ação', sub:'Uma por turno', body:`<ul>
       <li><b>Atacar</b> — rapieira ({atk_rap}, {dmg_rap}) ou ceder o ataque ao Diabrete.</li>
+      <li><b>Lâmina Trovejante</b> — truque: ataque com a rapieira ({atk_bb}, {dmg_bb}); se o alvo se mover antes do seu próximo turno, sofre {bbMove} de trovão. É a ação Conjurar Magia, então não dá para ceder o ataque ao Diabrete no mesmo turno.</li>
       <li><b>Rajada Mística</b> — {atk_eb}, {dmg_eb} força, 36 m.</li>
-      <li><b>Conjurar</b> — Detectar Pensamentos (gasta espaço) ou Ilusão Menor (truque).</li>
+      <li><b>Conjurar</b> — Detectar Pensamentos ou Armadura de Agathys (gastam espaço; Agathys de preferência antes da luta) ou Ilusão Menor (truque).</li>
       <li><b>Metamorfo</b> — mudar de aparência e voz.</li>
       <li><b>Ver pelo familiar</b> — usar os sentidos do Diabrete até o início do próximo turno.</li>
       <li><b>Gerais</b> — Disparada (dobra o movimento), Desengajar (sem ataques de oportunidade), Esquivar (ataques contra você com desvantagem; TR de Des com vantagem), Ajudar, Esconder (Furtividade {sk_furtividade}), Procurar, Usar um objeto.</li></ul>` },
     { title:'Ação bônus', sub:'Uma por turno, só se algo conceder', body:`<ul>
       <li><b>Maldição da Lâmina Maldita</b> — alvo a até 9 m, 1 minuto, 1 uso por descanso curto.</li>
       <li><b>Passo das Brumas</b> — teleporte de 9 m (gasta espaço). No mesmo turno só pode conjurar mais um truque de 1 ação.</li>
-      <li><b>Bruxaria</b> — só se for confirmada com o mestre.</li></ul>` },
+      <li><b>Bruxaria</b> — alvo a até 27 m: +1d6 necrótico em cada acerto seu e desvantagem num atributo (gasta espaço, concentração até 1 h). Se o alvo morrer, outra ação bônus move a maldição.</li></ul>` },
     { title:'Reação', sub:'Uma por rodada, recupera no início do seu turno', body:`<ul>
       <li><b>Escudo</b> — quando for atingido por um ataque: +5 na CA ({ac} → <b>{acShield}</b>) até o seu próximo turno. Gasta espaço.</li>
       <li><b>Ataque de oportunidade</b> — rapieira contra quem sair do seu alcance.</li>
       <li><b>Diabrete</b> — usa a reação dele para atacar quando você cede um ataque.</li></ul>` },
     { title:'Regras rápidas', sub:'Movimento, concentração, críticos, 0 PV', body:`<ul>
       <li><b>Movimento:</b> 9 m, pode dividir antes e depois da ação. Levantar-se gasta metade. Terreno difícil custa o dobro.</li>
-      <li><b>Concentração</b> (Detectar Pensamentos): ao sofrer dano, teste de resistência de Constituição ({conS}) CD 10 ou metade do dano, o que for maior. Conjurar outra magia de concentração, ficar incapacitado ou morrer encerra.</li>
+      <li><b>Concentração</b> (Bruxaria, Detectar Pensamentos): ao sofrer dano, teste de resistência de Constituição ({conS}) CD 10 ou metade do dano, o que for maior. Conjurar outra magia de concentração, ficar incapacitado ou morrer encerra.</li>
       <li><b>Vantagem/Desvantagem:</b> rola 2d20 e usa o maior/menor; não acumulam, e se houver as duas, cancelam.</li>
       <li><b>Crítico:</b> 20 natural acerta sempre e dobra todos os dados de dano. 1 natural erra sempre. Contra alvo amaldiçoado, 19 também é crítico.</li>
       <li><b>Cobertura:</b> meia +2 CA e TR de Des; três quartos +5; total não pode ser alvo.</li>
@@ -117,7 +122,6 @@ const CHAR: any = {
     {id:'l1', title:'1º nível'},
     {id:'l2', title:'2º nível'},
     {id:'r', title:'Ritual (Pacto da Corrente)'},
-    {id:'p', title:'Pendente de confirmação', note:'Bruxo de {level}º nível conhece 4 magias e Vaelun só escolheu 3 — Bruxaria pode ocupar a vaga livre sem trocar nada. Decidir com o mestre.'},
   ],
   spells:[
     { list:'c', name:'Rajada Mística', sub:'Truque · Evocação', time:'1 ação', range:'36 m', comp:'V, S', dur:'Instantânea',
@@ -134,9 +138,21 @@ const CHAR: any = {
         'Se uma criatura usar sua ação para examinar o som ou a imagem, ela descobre que é uma ilusão com um teste de Inteligência (Investigação) bem-sucedido contra a sua CD de magia. Se perceber a ilusão como tal, ela se torna tênue para a criatura.'
       ],
       mine:'<b>Vaelun:</b> CD para descobrir <b>{dc}</b>. Só componente somático — funciona mesmo amordaçado. Usos de charlatão: imitar a voz de um alias, criar um "baú" para se esconder atrás, um som para o Diabrete se aproveitar, pegadas falsas.' },
+    { list:'c', name:'Lâmina Trovejante', sub:'Truque · Evocação', time:'1 ação', range:'Pessoal (raio de 1,5 m)', comp:'S, M (uma arma corpo a corpo que valha pelo menos 1 pp)', dur:'1 rodada',
+      desc:[
+        'Você brande a arma usada na conjuração e faz um ataque corpo a corpo com ela contra uma criatura a até 1,5 m de você. Se acertar, o alvo sofre os efeitos normais do ataque e fica envolto em energia trovejante até o início do seu próximo turno. Se o alvo se mover voluntariamente 1,5 m ou mais antes disso, sofre 1d8 de dano de trovão e a magia termina.',
+        'Em níveis superiores: no 5º nível, o ataque corpo a corpo causa 1d8 de dano de trovão extra ao alvo ao acertar, e o dano por se mover aumenta para 2d8. Os dois aumentam em 1d8 de novo no 11º nível (2d8 e 3d8) e no 17º nível (3d8 e 4d8).'
+      ],
+      mine:'<b>Vaelun:</b> ataque <b>1d20 {atk_bb}</b> com a rapieira (Carisma, por Guerreiro Maldito), dano <b>{dmg_bb}</b>; se o alvo sair do lugar antes do seu próximo turno, mais <b>{bbMove}</b> de trovão. Sem componente verbal nem gesto: funciona com o escudo. Use quando o inimigo quiser fugir de você ou alcançar um aliado. Contra alvo amaldiçoado, o +{prof} vale também no dano de trovão. Fonte: Tasha\'s Cauldron of Everything.' },
     { list:'l1', name:'Escudo', sub:'1º nível · Abjuração', tag:'ok:Lâmina Maldita', time:'1 reação, quando você é atingido por um ataque ou é alvo de Mísseis Mágicos', range:'Pessoal', comp:'V, S', dur:'1 rodada',
       desc:['Uma barreira invisível de força mágica aparece e protege você. Até o início do seu próximo turno, você recebe +5 de bônus na CA, inclusive contra o ataque que desencadeou a magia, e não sofre dano de Mísseis Mágicos.'],
       mine:'<b>Vaelun:</b> CA {ac} → <b>{acShield}</b> até o seu próximo turno, valendo contra o ataque que já acertou (pode transformar um acerto em erro). Gasta 1 espaço e a sua reação da rodada. Vem da lista expandida da Lâmina Maldita.' },
+    { list:'l1', name:'Armadura de Agathys', sub:'1º nível · Abjuração', time:'1 ação', range:'Pessoal', comp:'V, S, M (um copo de água)', dur:'1 hora',
+      desc:[
+        'Uma força mágica protetora o envolve, manifestando-se como um gelo espectral que cobre você e seu equipamento. Você ganha 5 pontos de vida temporários pela duração. Se uma criatura o atingir com um ataque corpo a corpo enquanto você tiver esses pontos de vida temporários, ela sofre 5 de dano de frio.',
+        'Em níveis superiores: ao conjurar com um espaço de 2º nível ou superior, tanto os pontos de vida temporários quanto o dano de frio aumentam em 5 para cada nível de espaço acima do 1º.'
+      ],
+      mine:'<b>Vaelun:</b> no {slotLvl}º nível são <b>{agathys} PV temporários</b> e <b>{agathys} de frio</b> em quem te acertar corpo a corpo, o valor cheio mesmo que o golpe zere os PV temporários. Conjure <b>antes</b> da luta: dura 1 hora e não é concentração. Com CA {ac} você é acertado pouco, então o gelo dura várias rodadas. Não dispara contra flechas nem magias. PV temporários não somam — fica o maior.' },
     { list:'l2', name:'Passo das Brumas', sub:'2º nível · Conjuração', time:'1 ação bônus', range:'Pessoal', comp:'V', dur:'Instantânea',
       desc:['Brevemente envolto em névoa prateada, você se teleporta até 9 m para um espaço desocupado que possa ver.'],
       mine:'<b>Vaelun:</b> sai de um agarrão ou de um cerco sem provocar ataque de oportunidade, cruza abismos e grades. Regra da ação bônus: no turno em que conjura uma magia como ação bônus, a única outra magia que pode conjurar é um truque de 1 ação — Rajada Mística sim, Comando ou Detectar Pensamentos não.' },
@@ -158,14 +174,14 @@ const CHAR: any = {
         'Por fim, quando você conjura uma magia com alcance de toque, seu familiar pode entregá-la como se tivesse conjurado. Ele deve estar a até 30 m de você e usa a reação dele para entregar quando você conjura.'
       ],
       mine:'<b>Vaelun:</b> aprendida pelo Pacto da Corrente; não conta como magia conhecida. Conjure como ritual (10 minutos a mais, sem gastar espaço). O Diabrete ataca só quando você cede um ataque da ação de Atacar. Com Voz do Mestre da Corrente, a telepatia e os sentidos não têm limite de distância no mesmo plano.' },
-    { list:'p', name:'Bruxaria (Hex)', sub:'1º nível · Encantamento · Concentração', tag:'warn:Não confirmada', time:'1 ação bônus', range:'27 m', comp:'V, S, M (o olho petrificado de um tritão)', dur:'Concentração, até 1 hora',
+    { list:'l1', name:'Bruxaria (Hex)', sub:'1º nível · Encantamento · Concentração', time:'1 ação bônus', range:'27 m', comp:'V, S, M (o olho petrificado de um tritão)', dur:'Concentração, até 1 hora',
       desc:[
         'Você lança uma maldição sobre uma criatura que possa ver dentro do alcance. Até a magia acabar, você causa 1d6 de dano necrótico extra ao alvo sempre que o atingir com um ataque. Além disso, escolha um atributo ao conjurar a magia: o alvo tem desvantagem em testes de atributo feitos com o atributo escolhido.',
         'Se o alvo cair a 0 pontos de vida antes de a magia acabar, você pode usar uma ação bônus num turno posterior seu para amaldiçoar uma nova criatura.',
         'Remover Maldição conjurado no alvo encerra esta magia antes do tempo.',
         'Em níveis superiores: com um espaço de 3º ou 4º nível, você pode manter a concentração por até 8 horas. Com espaço de 5º nível ou superior, por até 24 horas.'
       ],
-      mine:'<b>Se entrar:</b> cada raio da Rajada Mística que acertar o alvo causa {dmg_eb} + 1d6 necrótico; a rapieira, {dmg_rap} + 1d6. Combina com a Maldição da Lâmina Maldita, mas as duas são ações bônus — leva 2 turnos para aplicar ambas.' },
+      mine:'<b>Vaelun:</b> cada raio da Rajada Mística que acertar o alvo causa {dmg_eb} + 1d6 necrótico; a rapieira, {dmg_rap} + 1d6. Combina com a Maldição da Lâmina Maldita, mas as duas são ações bônus — leva 2 turnos para aplicar ambas. Conjurada no {slotLvl}º nível dura até 1 hora; escolha Força ou Destreza para atrapalhar agarrões e fugas.' },
   ],
 
   features:[
@@ -181,10 +197,10 @@ const CHAR: any = {
     ]},
     { group:'Classe — Bruxo', src:"Player's Handbook · nível {level}", items:[
       { name:'Trabalho com Magia (Pacto)', use:'passive', sub:'Nível 1', desc:[
-        'Sua pesquisa arcana e a magia concedida pelo seu patrono lhe deram acesso a magias. Você conhece 2 truques da lista do Bruxo (mais 1 no 4º e 10º nível) e magias de nível igual ou inferior ao dos seus espaços.',
+        'Sua pesquisa arcana e a magia concedida pelo seu patrono lhe deram acesso a magias. Você conhece 3 truques da lista do Bruxo no 4º nível (mais 1 no 10º) e magias de nível igual ou inferior ao dos seus espaços.',
         'Espaços de magia: a tabela do Bruxo mostra quantos espaços você tem e o nível deles. Você recupera todos os espaços gastos ao terminar um descanso curto ou longo. Toda magia que exija espaço é conjurada no nível dos seus espaços.',
         'Magias conhecidas: ao subir de nível, você pode trocar uma das magias conhecidas por outra da lista do Bruxo. Carisma é seu atributo de conjuração. Você pode usar um foco arcano como foco de conjuração.'
-      ], mine:'<b>Vaelun:</b> 2 espaços de {slotLvl}º nível · CD <b>{dc}</b> · ataque <b>{spellAtk}</b> · 2 truques · 4 magias conhecidas (3 escolhidas, 1 vaga livre). Como só tem 2 espaços, use Rajada Mística para o dia a dia e guarde os espaços para Escudo e Passo das Brumas.' },
+      ], mine:'<b>Vaelun:</b> 2 espaços de {slotLvl}º nível · CD <b>{dc}</b> · ataque <b>{spellAtk}</b> · 3 truques · 5 magias conhecidas. Como só tem 2 espaços, use Rajada Mística e Lâmina Trovejante no dia a dia; Armadura de Agathys antes da luta e Escudo guardado para o golpe que vai acertar.' },
       { name:'Patrono Sobrenatural: Lâmina Maldita', use:'passive', sub:'Nível 1', desc:['Você fez um pacto com uma entidade misteriosa do Shadowfell — a força que se manifesta em armas sencientes como a Espada Negra. Sua lista de magias é expandida: 1º Escudo, Golpe Colérico; 2º Borrão, Golpe Marcante; 3º Piscar, Arma Elemental; 4º Assassino Fantasmagórico, Golpe Atordoante; 5º Golpe Banidor, Cone de Frio.'],
         mine:"<b>Vaelun:</b> Escudo vem desta lista. Fonte: Xanathar's Guide to Everything." },
       { name:'Maldição da Lâmina Maldita', use:'bonus', sub:'Nível 1 · ação bônus · 1 uso por descanso curto', desc:[
@@ -198,6 +214,8 @@ const CHAR: any = {
         'Você adquire o treinamento necessário para se armar para a batalha: ganha proficiência com armaduras médias, escudos e armas marciais.',
         'A influência do seu patrono também permite canalizar misticamente sua vontade através de uma arma específica. Sempre que terminar um descanso longo, você pode tocar uma arma com a qual tenha proficiência e que não tenha a propriedade Duas Mãos. Ao atacar com essa arma, você pode usar seu modificador de Carisma, em vez de Força ou Destreza, nas jogadas de ataque e de dano. Esse benefício dura até você terminar um descanso longo. Se mais tarde ganhar o Pacto da Lâmina, o benefício se estende a toda arma de pacto que conjurar.'
       ], mine:'<b>Vaelun:</b> arma tocada = rapieira → <b>{atk_rap}</b> para acertar, <b>{dmg_rap}</b>. Uma segunda arma no meio do dia usaria Destreza ({dexS}). Pode vestir armadura média e escudo sem perder magia — veja a aba Mais.' },
+      { name:'Aumento de Atributo', use:'passive', sub:'Nível 4', desc:['Ao alcançar o 4º nível, você pode aumentar um atributo em 2 ou dois atributos em 1. Nenhum atributo pode passar de 20.'],
+        mine:'<b>Vaelun:</b> +2 Carisma, 17 → 19 ({chaS}). Sobe a CD para {dc}, os ataques para {spellAtk} e o dano da rapieira e da Rajada em +1.' },
       { name:'Invocação: Explosão Agonizante', use:'passive', sub:'Nível 2 · pré-requisito: Rajada Mística', desc:['Quando você conjura Rajada Mística, some seu modificador de Carisma ao dano causado por cada raio que acertar.'],
         mine:'<b>Vaelun:</b> +{cha} por raio → {dmg_eb}.' },
       { name:'Invocação: Voz do Mestre da Corrente', use:['free','action'], sub:'Nível 2 · pré-requisito: Pacto da Corrente', desc:['Você pode se comunicar telepaticamente com seu familiar e perceber através dos sentidos dele enquanto estiverem no mesmo plano de existência. Além disso, enquanto percebe através dos sentidos do familiar, você também pode falar através dele com sua própria voz, mesmo que o familiar normalmente seja incapaz de falar.'],

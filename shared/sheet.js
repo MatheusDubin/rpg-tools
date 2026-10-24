@@ -54,6 +54,7 @@ const BASE = {
   items: C.items || '',
   personality: C.personality || '',
   notes:'',
+  rev: C.rev || 0,
   savedAt:''
 };
 
@@ -72,6 +73,9 @@ function merge(base, extra){
     }
   }
   if(out.hp && !out.hp.max && base.hp && base.hp.max) out.hp.max = base.hp.max;   // máximo vazio salvo → usa o padrão da ficha
+  if((extra.rev||0) < (base.rev||0)){   // a ficha subiu de nível/mudou: atributos, PV máximo, moedas e itens voltam ao novo padrão
+    out.scores = clone(base.scores); out.hp.max = base.hp.max; out.coins = clone(base.coins); out.items = base.items; out.rev = base.rev;
+  }
   return out;
 }
 function migrate(p){

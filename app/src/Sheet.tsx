@@ -190,7 +190,7 @@ export function Sheet({ C, onBack }: { C: any; onBack: () => void }) {
             <View key={a.id} style={[st.tr, { borderColor: T.border }]}>
               <Text style={[st.td, { color: T.text }]}>{a.name}</Text>
               <Text style={[st.td, { color: T.text, fontWeight: '700' }]}>{c['atk_' + a.id]}</Text>
-              <Text style={[st.td, { color: T.text, flex: 1.4 }]}>{c['dmg_' + a.id]} {a.type}</Text>
+              <Text style={[st.td, { color: T.text, flex: 1.4 }]}>{c['dmg_' + a.id]} {f(a.type)}</Text>
               <Text style={[st.td, { color: T.muted }]}>{a.range || ''}</Text>
             </View>))}
           {C.attackNote ? <Note html={f(C.attackNote)} /> : null}
