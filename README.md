@@ -57,3 +57,24 @@ uso offline) e `icon.svg`.
 4. Troque o título e o `short_name` em `index.html` e `manifest.webmanifest`, a letra em
    `icon.svg` e o nome do cache em `sw.js`.
 5. Adicione o link em `index.html` da raiz.
+
+## App (Expo / React Native)
+
+A pasta `app/` tem a mesma ficha como app Expo (iOS, Android e web), com as duas personagens
+num só app e uma tela inicial para escolher. O motor de regras foi portado para `app/src/engine.ts`
+e os dados das personagens ficam em `app/src/characters/*.ts` (mesmo formato do `char.js`).
+O JSON salvo é compatível com a versão web: dá para copiar o código de uma e colar na outra.
+
+```sh
+cd app
+npm install
+npx expo start          # mostra um QR code
+npx expo start --web    # abre no navegador
+```
+
+No iPhone: instale o **Expo Go** na App Store, abra a câmera e aponte para o QR code (o Mac e o
+celular precisam estar na mesma rede Wi-Fi). Para funcionar fora da rede local use
+`npx expo start --tunnel`.
+
+Para os jogadores receberem o app sem o servidor ligado, o próximo passo é `eas update`
+(precisa de conta Expo) ou um build TestFlight (precisa de conta Apple Developer).
